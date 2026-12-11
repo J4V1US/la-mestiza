@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú La Mestiza</title>
+<meta name="claude:search" content="Menú digital del restaurante de cocina yucateca La Mestiza para consultar desde el celular al escanear un código QR. Se recorre por categorías como desayunos, entradas, especialidades mayas, bebidas, postres y destilados, se buscan platillos con sus precios y los platillos yucatecos tienen un botón que abre una ventana con su origen y qué son. Estilo terracota y vino con grecas mayas y fotos recortadas de los platillos. También llamado carta digital o menú QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, appetite: the restaurant's own printed menu, made for a phone
+   IDEA La Mestiza's terracotta-and-wine printed carta with Mayan grecas, each section opening like a menu page
+   PICTURE their own dish cutouts: cochinita pibil in the header, one signature plate per section band
+   COLOUR terracotta bands, wine labels and prices, warm cream ground; dark theme is the same at night
+   TYPE Barlow Condensed (their condensed menu lettering, italic for labels) + Montserrat
+   LAYOUT header with name and plate, sticky category chips, terracotta band per section, dish rows with prices in 2 columns on laptop and 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3ee,#1a0d10);--ink:light-dark(#2a1215,#f6e7df);--mut:light-dark(#6a4843,#cfb5ac);--acc:light-dark(#7a1838,#f3a0b4);--line:light-dark(#e6d0c6,#3d242a);--card:light-dark(#fff,#25141a);--terra:light-dark(#b5533f,#86392b);--vino:#6e1634;--cream:#fbeee6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid #e8a33a;outline-offset:2px}
+.greca{height:22px;background:var(--vino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 14H6V2H22V14H28M10 14V6H18V10H14' fill='none' stroke='%23e9b7a6' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x center/28px 16px}
+.lbl{display:inline-flex;align-items:center;gap:10px;background:var(--vino);color:var(--cream);padding:6px 16px 7px 10px;font:italic 800 clamp(28px,4.4vw,40px)/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.lbl svg{width:.9em;height:.9em;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="g" viewBox="0 0 24 24"><path d="M3 22V2h18v20H8V8h8v8h-4" fill="none" stroke="currentColor" stroke-width="3"/></symbol></defs></svg>
+
+<style>
+.top{background:var(--terra);color:#fff}
+.tw{max-width:1180px;margin:0 auto;padding:clamp(26px,4vw,48px) max(16px,4vw) 0;display:grid;gap:10px 36px;align-items:end}
+@media(min-width:820px){.tw{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.top h1{font:italic 800 clamp(64px,10vw,108px)/.88 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;letter-spacing:-.01em}
+.top .lbl{margin-top:12px;font-size:clamp(22px,3vw,28px)}
+.intro{max-width:46ch;margin:16px 0 0;font-size:16px;color:#fff}
+.tw .brand{padding-bottom:clamp(18px,3vw,40px)}
+.plate{display:block;width:100%;height:auto;margin-bottom:-7%;position:relative;z-index:1;filter:drop-shadow(0 16px 16px rgba(50,8,8,.35))}
+</style>
+<header class="top">
+<div class="tw">
+<div class="brand">
+<h1>La Mestiza</h1>
+<span class="lbl"><svg><use href="#g"/></svg>Cocina yucateca</span>
+<p class="intro">En La Mestiza preparamos platillos ancestrales yucatecos, respetando sus ingredientes, sabores y tradición, tratando de impregnar nuestro propio toque.</p>
+</div>
+<img class="plate" src="img/cochinita.webp" width="720" height="411" alt="Cochinita pibil sobre hoja de plátano con cebolla morada" fetchpriority="high">
+</div>
+<div class="greca"></div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{position:relative;max-width:1180px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,4vw);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-current=true]{background:var(--vino);border-color:var(--vino);color:#fff}
+.search{max-width:1180px;margin:18px auto 0;padding-inline:max(16px,4vw);position:relative}
+.search svg{position:absolute;left:calc(max(16px,4vw) + 14px);top:15px;width:18px;height:18px;color:var(--mut)}
+.search input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px 0 42px;font-size:16px}
+</style>
+<nav class="nav" aria-label="Secciones del menú"><div class="chips" id="chips"></div></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar, por ejemplo cochinita o café" aria-label="Buscar en el menú" autocomplete="off"></div>
+
+<style>
+.sb{background:var(--terra);color:#fff;margin-top:40px}
+.sbw{max-width:1180px;margin:0 auto;padding:20px max(16px,4vw);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:150px}
+.sbw .lbl{flex:0 1 auto}
+.sbw figure{margin:0;flex:none;width:min(44%,330px);text-align:center}
+@media(max-width:600px){.sbw .lbl{font-size:26px}}
+.sbw figure img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(50,8,8,.35))}
+.sbw figcaption{font-size:13px;font-style:italic;color:#fff;margin-top:4px}
+.gw{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.grp{padding-top:28px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gh h3{display:flex;align-items:center;gap:8px;font:italic 800 clamp(24px,3vw,30px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--acc)}
+.gh h3 svg{width:.8em;height:.8em;flex:none}
+.gh img{width:clamp(110px,20vw,170px);height:auto;flex:none;filter:drop-shadow(0 8px 8px rgba(50,8,8,.22))}
+.note{margin:6px 0 0;font-style:italic;color:var(--mut);font-size:14px}
+.items{display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px;margin-top:6px}
+@media(min-width:860px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:start}
+.it.ph{grid-template-columns:96px minmax(0,1fr) auto}
+.it.ph>img{width:96px;height:auto;align-self:center;filter:drop-shadow(0 6px 6px rgba(50,8,8,.2))}
+.it.v .tx{grid-column:span 2}
+.it h4{font-size:20px;line-height:1.1;font-weight:700;text-transform:uppercase}
+.d{margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
+.pz{font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--acc);white-space:nowrap}
+.vars{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.vars li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.vars .pz{font-size:21px}
+.empty{max-width:1180px;margin:0 auto;padding:28px max(16px,4vw);color:var(--mut)}
+</style>
+<main id="menu"></main>
+
+<style>
+.foot{background:var(--vino);color:#f3dcd3;margin-top:48px}
+.fw{max-width:1180px;margin:0 auto;padding:30px max(16px,4vw) 40px;display:grid;gap:8px}
+.foot h2{font:italic 800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff}
+.foot p{margin:0}
+</style>
+<footer class="foot"><div class="greca"></div><div class="fw">
+<h2>La Mestiza</h2>
+<p>Cocina yucateca</p>
+<p>*Todo ingrediente adicional tiene un costo extra. Precios en pesos mexicanos.</p>
+</div></footer>
+
+<style>
+.inf{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 -8px;padding:0 12px 0 0;border:0;background:transparent;color:var(--acc);font-weight:700;font-size:14px}
+.inf svg{width:19px;height:19px;flex:none}
+.inf:hover span{text-decoration:underline}
+.gh .inf{margin:2px 0 -6px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(30,6,12,.6);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{position:relative;background:var(--bg);width:min(560px,100%);max-height:90vh;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.ih{background:var(--terra);display:flex;justify-content:center;padding:24px 56px 14px}
+.ih img{display:block;width:auto;max-width:100%;max-height:190px;height:auto;filter:drop-shadow(0 12px 12px rgba(50,8,8,.35))}
+.ib{padding:20px max(18px,4vw) calc(26px + env(safe-area-inset-bottom))}
+.ib h2{font:italic 800 clamp(32px,6vw,40px)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--acc);padding-right:44px}
+.org{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.org svg{width:16px;height:16px;color:var(--acc);flex:none}
+.ib h3{margin:20px 0 6px;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+.ib p{margin:0;font-size:16px;line-height:1.6}
+.ib .mn{display:block;font-weight:700}
+.ib .md{color:var(--mut)}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--vino);font-size:24px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+<div class="ov" id="ov">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="in-t">
+<button class="x" id="close" aria-label="Cerrar">×</button>
+<div class="ih" id="in-img"></div>
+<div class="greca"></div>
+<div class="ib">
+<h2 id="in-t"></h2>
+<p class="org"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="in-o"></span></p>
+<h3>¿Qué es?</h3>
+<p id="in-q"></p>
+<div id="in-m"><h3>En La Mestiza</h3><p><span class="mn" id="in-mn"></span><span class="md" id="in-md"></span></p></div>
+</div>
+</div>
+</div>
+
+<script>
+{
+const DES='Todos nuestros desayunos incluyen café (americano o de la olla), jugo del día y fruta.';
+const ACOMP='Acompañado de tortillas, cebollita morada, salsas de habanero y frijoles negros refritos.';
+const VCH='Verdes, rojos o guajillo';
+const SECS=[
+{id:'desayunos',n:'Desayunos',img:'hotcakes',cap:'Hot cakes La Mestiza',g:[
+ {t:'Desayunos tradicionales',note:DES,it:[['Hot cakes La Mestiza',185],['Molletes (2)',185,'Jamón, tocino o chorizo'],['Sopecitos sencillos (3)',182,'Con frijol, lechuga, crema y queso'],['Huevos al gusto',185,'Rancheros, divorciados, estrellados, al albañil, revueltos con jamón, tocino, salchicha o chorizo'],['Chicharrón en salsa verde',182],['Longaniza en salsa verde',182],['Enchiladas (3)',185,'De mole, verdes o rojas'],['Enchiladas suizas (3)',192,'De pollo, verdes, sin picante, gratinadas'],['Chilaquiles con 2 huevos o pollo',195,VCH],['Chilaquiles con cecina de Yecapixtla',205,VCH],['Chilaquiles con arrachera',205,VCH],['Nopal asado con queso panela',185],['Puntas de res al albañil',205],['Bistec de res encebollado',205],['Fajitas de res a la mexicana',205],['Huevos tirados',185,'Revueltos con frijoles, acompañados de chicharrón y chiles toreados'],['Tortilla española',215,'Papa, cebolla y chorizo'],['Huevos a la veracruzana (3)',215,'','huevos-veracruzana']]},
+ {t:'Omelettes',pre:'Omelette',note:'Todos a $205.',it:[['La Mestiza',205,'Relleno de cochinita'],['Maya',205,'De queso holandés con jamón de pavo'],['Ligero',205,'De claras con espinacas, champiñones y queso panela']]},
+ {t:'Desayunos yucatecos',note:DES,it:[['Los tradicionales huevos motuleños',195,'Dos huevos estrellados en medio de 2 tostadas con frijolitos negros, bañados en salsa motuleña y acompañados de plátano macho frito','huevos-motulenos'],['Huevos a la Mayita',195,'Divorciados, bañados con nuestra tradicional salsa papadzul y con el auténtico relleno negro La Mestiza'],['Huevos con longaniza de Valladolid',215],['Huevos izamaleños',215,'Revueltos con castacán de cerdo'],['Huevos revueltos con cochinita',215],['Chilaquiles “La Mestiza”',195,'Con salsa de jitomate y habanero, sazonada con epazote, crema, queso, cebolla morada y cochinita pibil'],['Enfrijoladas “La Mestiza” (3)',195,'De cochinita, con crema, queso y cebolla'],['Papadzules (3)',215],['Flautas de cochinita (3)',215,'Con tortilla de harina, lechuga, crema y queso'],['Sopes de cochinita (3)',215],['Panuchos de cochinita (3)',215],['Tamales yucatecos (3)',225]]},
+ {t:'Panes',img:'panes',alt:'Selección de panes',it:[['Tuti yucateco de queso',27],['Cuernito relleno de chocolate',27],['Orejita de canela',27],['Bisquet con mantequilla y mermelada',45],['Hojaldras de jamón y queso cheddar',65]]},
+ {t:'Extras para el desayuno',it:[['1 pieza de huevo',25],['Cazuelita de frijoles o papas con rajas',35],['Orden de aguacate',45],['1/2 orden de aguacate',25]]}]},
+{id:'entradas',n:'Entradas',img:'papadzules',cap:'Papadzules',g:[
+ {t:'Entradas',it:[['Tacos de cochinita (3)',127],['Tacos de chamorro pibil (3)',148],['Tacos de lechón (3)',148],['Papadzules (3)',168,'Tacos rellenos de huevo duro, bañados en una salsa de pepita de calabaza y salsa de jitomate'],['Tacos de pollo en relleno negro (3)',168],['Manitas al pibil',175,'Envueltas en hoja de plátano y cocidas al horno'],['Tostada de cochinita',58],['Tostada de dzic de ternera (1)',68],['Orden de longaniza de Valladolid',165,'Con frijoles y cebolla en escabeche'],['Orden de castacán',175,'Cueritos del lechón, 200 g'],['Los flotantes',165,'4 tacos semidorados sobre una cama de caldo pibil y cebolla en escabeche'],['Orden de codzitos (4)',95,'Taquitos dorados rellenos de carne molida con preparado de la casa, bañados con salsa de jitomate'],['Sopecitos sencillos (3)',115,'Con frijoles, lechuga, crema y queso']]},
+ {t:'Panuchos',pre:'Panuchos',img:'panuchos',alt:'Panuchos',it:[['Cochinita o pollo pibil (3)',155],['Chamorro pibil o pollo en relleno negro (3)',165],['Mixtos: cochinita, chamorro y pollo en relleno negro',160],['Lechón (3)',175]]},
+ {t:'Salbut’s',pre:'Salbut’s',img:'salbutes',alt:'Salbutes',it:[['Cochinita o pollo pibil (3)',165],['Chamorro pibil o pollo en relleno negro (3)',175],['Mixtos: cochinita, chamorro y pollo en relleno negro',170],['Lechón (3)',185]]}]},
+{id:'sopas',n:'Sopas y ensaladas',img:'sopa-lima',cap:'Sopa de lima',g:[
+ {t:'Sopas',it:[['La tradicional sopa de lima',87],['Crema Mestiza',92,'Combinación de chile xcatic y poblano, acompañada de queso manchego fundido y juliana de tortilla'],['Frijoles kabax',85,'Exquisitos frijoles de la olla sazonados con epazote, acompañados de rábano, cilantro, cebolla, chile picado, chicharrón y queso fresco'],['Sopa de tortilla',95],['Sopa de ajo',89],['Sopa de cebolla',89]]},
+ {t:'Consomé y arroces',it:[['Consomé de pollo con arroz',82],['Arroz con azafrán y plátano macho frito',92,'','arroz-platano'],['Arroz con azafrán y mariscos',240,'250 g de mejillón, pulpo y camarón'],['Arroz con azafrán y camarones',240,'250 g de camarón']]},
+ {t:'Ensaladas',it:[['Ensalada César',[['Sola',118],['Con pechuga de pollo',195]],'La tradicional, con lechuga, jitomate, crotones, queso parmesano y aderezo César'],['Ensalada de la casa',[['Sola',118],['Con pechuga de pollo',195]],'Lechuga, espinaca, morrón, jitomate, crotones, queso parmesano y aderezo César']]}]},
+{id:'especialidades',n:'Especialidades',img:'chamorro',cap:'Chamorro al pibil',g:[
+ {t:'Cochinita pibil',note:ACOMP,it:[['Cochinita pibil',[['Orden de 250 g',210],['1/2 kilo',340],['1 kilo',600]]]]},
+ {t:'Lechón al horno',note:ACOMP,img:'lechon-horno',alt:'Lechón al horno',it:[['Lechón al horno',[['250 g',230],['500 g',360],['1 kg',640]]]]},
+ {t:'Especialidades mayas',it:[['Ración de lechón pibil',230,'250 g acompañados de frijoles negros refritos, cebolla morada, salsas de habanero y tortillas'],['Ración de cochinita pibil',210,'250 g acompañados de frijoles negros refritos, cebolla morada, salsas de habanero y tortillas'],['Lomitos de Valladolid',220,'250 g de lomitos de cerdo en salsa de morrón, jitomate, cebolla y orégano'],['Costillas al pibil',220,'250 g de costillas'],['Costillas en relleno negro',220,'250 g de costillas de cerdo en salsa de chiles quemados y especias de La Mestiza'],['1/4 de pollo en relleno negro',215],['1/4 de pollo al pibil',215],['Poc-chuc',255,'Filete de lomo de cerdo marinado en axiote, asado al grill, acompañado de arroz con azafrán, plátano macho frito, ensalada fresca y frijoles negros refritos'],['Tikin-xic',255,'Filete de pescado marinado en axiote, asado al grill, acompañado de arroz con azafrán, plátano macho frito, ensalada fresca y frijoles refritos'],['Escabeche colorado',255,'Pechuga de pollo marinada en axiote, asada al grill, acompañada de arroz con azafrán, plátano macho frito, ensalada fresca y frijoles negros refritos'],['Huarache maya',168,'De cochinita pibil, frijoles negros, cebolla en escabeche y gratinado con queso'],['Tacón yucateco',168,'Con tortilla de harina, frijoles negros, cebolla en escabeche y doradito a la plancha'],['Chamorro al pibil',365,'Majestuosa pieza de chamorro con piel de 1.2 kg aprox., marinada en achiote, sazonada con jitomate y epazote, envuelta en hoja de plátano y cocida en nuestro horno. Se recomienda para 2 personas.'],['Pollo en pebre',220,'Pechuga de pollo adobada en axiote, asada al grill, bañada con una salsa de azafrán y una salsa de jitomate, morrón, aceitunas, alcaparras y almendras'],['Pan de cazón',189],['Orden de dzic de ternera',178,'Carne de ternera deshebrada con cebolla, cilantro y rábano picado, sazonada con sal y un toque de limón'],['Tamales yucatecos',165],['Queso relleno',269,'Queso de bola holandés relleno de carne molida con pasas, almendras y alcaparras, bañado con una crema de azafrán y salsa de jitomate, morrón, aceitunas, alcaparras y almendras','queso-relleno'],['Frijol con puerco',259,'Tradicional guisado de carne de puerco en frijol de olla negro, con guarnición de arroz con plátano macho frito, chicharrón, aguacate, rábano y cebolla morada, acompañado de su salsa especial chiltomate'],['Costillas en pipián rojo yucateco',220,'250 g de costillas de cerdo en pipián yucateco a base de semillas y chiles de la región','costillas-pipian']]}]},
+{id:'tortas',n:'Tortas y hamburguesas',img:'torta-cochinita',cap:'Torta de cochinita',g:[
+ {t:'Tortas gigantes',pre:'Torta',note:'Doraditas a la plancha.',it:[['Cochinita',155],['Chamorro',175],['Lechón',175],['Milanesa con queso',155],['Chorizo con queso',145],['Salchicha con queso',145],['Cubana',195]]},
+ {t:'Hamburguesas',pre:'Hamburguesa',note:'Preparado especial de la casa: 200 g de carne 100% de res, acompañada de papas a la francesa.',it:[['Hawaiana',195,'Carne, jamón, queso y piña'],['De la casa',195,'Carne, jamón, queso, tocino y cebolla morada caramelizada']]},
+ {t:'Extras',it:[['Orden de frijoles refritos',45],['Orden de frijoles a la olla',55],['Orden de guacamole con chicharrón',110],['Orden de papas a la francesa',110]]}]},
+{id:'carnes',n:'Carnes',img:'tampiquena',cap:'Carne asada a la tampiqueña',g:[
+ {t:'Carnes',it:[['Pechuga de pollo al grill',245,'Acompañada de ensalada, guacamole y frijoles refritos de olla'],['Cecina de la casa',258,'Cecina de Yecapixtla acompañada de guacamole, frijoles de la olla, crema y queso fresco'],['Arrachera de la casa',258,'Jugosa arrachera acompañada de guacamole, frijoles de la olla y queso panela'],['Milanesa de ternera',278,'Acompañada de ensalada, guacamole y frijoles de la olla'],['Carne asada a la tampiqueña',295,'Filete de res acompañado de rajas con crema, frijoles refritos, una enchilada verde, una encremada y guacamole'],['Rib-eye (350 g)',380,'Acompañado de ensalada, guacamole y frijoles de olla']]}]},
+{id:'bebidas',n:'Bebidas',img:'aguas-frescas',cap:'Aguas frescas',g:[
+ {t:'Bebidas frías',it:[['Refrescos de lata',55,'Coca-Cola, Sidral Mundet, Fresca o Sprite'],['Limonada o naranjada',55],['Té helado',65,'Limón y jengibre'],['Smoothies',85,'Fresa o mango maracuyá'],['Champolas',78,'Agua de horchata con 2 bolas de helado y un toque de canela. De coco, mamey o guanábana']]},
+ {t:'Aguas frescas',it:[['Agua ½',45,'Horchata, jamaica o nuestra tradicional agua de limón con chaya'],['Jarra de agua de 1 litro',85],['Jarra de agua de 2 litros',162]]},
+ {t:'Bebidas calientes',img:'cafe',alt:'Café',it:[['Café americano',45],['Café cappuccino',68],['Café latte',68],['Mokaccino',75],['Café express',35],['Express doble',55],['Chocolate yucateco',65],['Café de olla',48],['Café refill',65],['Té',45,'Manzanilla, hierbabuena, verde o limón']]},
+ {t:'Licuados',pre:'Licuado',note:'Todos a $65.',it:[['Fresa',65],['Plátano',65],['Chocolate',65]]},
+ {t:'Jugos',pre:'Jugo',it:[['Naranja',55],['Verde',58],['Fresa con naranja',65],['Papaya con naranja',65]]}]},
+{id:'postres',n:'Postres',img:'pay-queso',cap:'Pay de queso con zarzamora',g:[
+ {t:'Postres',it:[['Ate de guayaba con queso gouda',75,'','ate-guayaba'],['Chongos zamoranos',68],['Arroz con leche',68,'','arroz-leche'],['Nieve de la casa',68,'Guanábana, coco o mamey'],['Flan napolitano',78],['Pay de queso con zarzamora',78],['Panqué de elote con rompope',85],['Pastel de chocolate',78],['Caballeros pobres',75],['Orden de plátanos machos fritos',72]]}]},
+{id:'destilados',n:'Destilados',img:'xtabentun',cap:'Xtabentún',g:[
+ {t:'Cervezas',it:[['XX Lager',55],['XX Ámbar',55],['Indio',55],['Tecate Light',55],['Heineken',65],['Heineken 0',65],['Amstel Ultra',65],['Bohemia Clara',65],['Bohemia Obscura',65],['Vaso michelado',15],['Vaso cubano',15],['Vaso Clamato',45]]},
+ {t:'Vino tinto mexicano L.A. Cetto',pre:'Vino L.A. Cetto',it:[['Petite Sirah',125],['Cabernet Sauvignon',125],['Merlot',125],['Botella',585]]},
+ {t:'Tequila',pre:'Tequila',it:[['Hornitos',105],['Tradicional reposado',105],['Tradicional plata',105],['Don Julio reposado',155],['1800 reposado',145],['Herradura reposado',165],['Herradura cristalino',168],['Maestro Dobel',158],['Don Julio 70',195],['Centenario',105]]},
+ {t:'Mezcal',it:[['Mezcal artesanal de la casa',85,'Maguey angustifolia, originario de Tlajotla, Morelos']]},
+ {t:'Ron',pre:'Ron',it:[['Appleton Especial',95],['Matusalén',105],['Matusalén Platino',105],['Bacardí Blanco',95],['Flor de Caña 5 años',110],['Appleton Estate',125],['Zacapa Ámbar',138]]},
+ {t:'Whiskey',pre:'Whiskey',it:[['J&B',110],['Jack Daniel’s',125],['Etiqueta Roja',115],['Etiqueta Negra',195],['Buchanan’s',165],['Chivas Regal',165]]},
+ {t:'Vodka',pre:'Vodka',it:[['Stolichnaya',105],['Smirnoff',110],['Absolut Azul',110]]},
+ {t:'Ginebra',pre:'Ginebra',note:'Opción con frutos rojos: +$35.',it:[['Tanqueray',[['Sola',125],['Con frutos rojos',160]]],['Bombay',[['Sola',125],['Con frutos rojos',160]]]]},
+ {t:'Brandy',pre:'Brandy',it:[['Torres 10',115],['Terry',125],['Presidente',95],['Don Pedro',95]]},
+ {t:'Licores',it:[['Kahlúa',85],['Licor 43',135],['Fernet',105],['Campari',95]]},
+ {t:'Digestivos',it:[['Xtabentún',85,'A base de miel y flor de xtabentún, originario de la península de Yucatán'],['Chinchón dulce',95],['Chinchón campechano',98],['Anís Cadenas',105],['Amaretto Disaronno',125],['Baileys',118],['Sambuca Nero',125]]}]}];
+const IMG={'huevos-veracruzana':[720,264],hotcakes:[720,311],salbutes:[720,367],panes:[720,495],'huevos-motulenos':[720,330],'lechon-horno':[720,357],panuchos:[720,720],papadzules:[720,379],'sopa-lima':[720,708],cochinita:[720,411],'arroz-platano':[720,295],'queso-relleno':[720,261],chamorro:[720,390],'costillas-pipian':[720,282],tampiquena:[720,497],'torta-cochinita':[720,398],'pay-queso':[720,556],'aguas-frescas':[720,458],'ate-guayaba':[720,554],cafe:[597,720],'arroz-leche':[720,714],xtabentun:[226,720]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('es-MX');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pic=(n,alt,lazy)=>`<img src="img/${n}.webp" width="${IMG[n][0]}" height="${IMG[n][1]}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;
+const INFO={
+cochinita:{t:'Cochinita pibil',o:'Península de Yucatán',img:'cochinita',q:'Es el platillo más famoso de la cocina yucateca. "Pibil" viene del maya pib, el horno de tierra donde tradicionalmente se cuece. Antes de la llegada de los españoles se preparaba con carnes de caza; el cerdo llegó después, y de ahí su nombre de "cochinita".'},
+pibil:{t:'Al pibil',o:'Península de Yucatán',img:'chamorro',q:'Pibil es una forma de cocinar de origen maya. La palabra viene de pib, el horno de tierra de los mayas, y de esa tradición nacen clásicos como la cochinita, el pollo y el chamorro al pibil.'},
+lechon:{t:'Lechón al horno',o:'Mérida, Yucatán',img:'lechon-horno',q:'Uno de los clásicos de la cocina yucateca. En Mérida es tradición comerlo desde temprano, en tacos o en tortas, igual que la cochinita.'},
+papadzules:{t:'Papadzules',o:'Península de Yucatán',img:'papadzules',q:'Platillo tradicional de origen maya y uno de los favoritos de los yucatecos, muy acostumbrado en Cuaresma. Su origen exacto se desconoce y su nombre suele traducirse del maya como "comida de señores".'},
+relleno:{t:'Relleno negro',o:'Península de Yucatán',q:'Uno de los guisos más característicos de Yucatán, también conocido como chilmole. Su nombre viene de su color negro intenso, uno de los sabores más profundos de la cocina de la península.'},
+panucho:{t:'Panuchos',o:'Península de Yucatán',img:'panuchos',q:'Junto con el salbut, es de los antojitos más populares de Yucatán. Según el Diccionario Gastronómico Larousse, su nombre viene de Don Hucho, a quien se atribuye haberlo inventado.'},
+salbut:{t:'Salbutes',o:'Península de Yucatán',img:'salbutes',q:'Primo hermano del panucho y uno de los antojitos más queridos de la península. Se disfrutan en mercados y cenadurías de todo Yucatán, sobre todo por la tarde y la noche.'},
+motul:{t:'Huevos motuleños',o:'Motul, Yucatán',img:'huevos-motulenos',q:'Uno de los desayunos más famosos de México. La historia más difundida cuenta que se crearon hace más de 100 años en Motul para el entonces gobernador Felipe Carrillo Puerto, y la receta se atribuye a Jorge Siqueff Febles.'},
+longaniza:{t:'Longaniza de Valladolid',o:'Valladolid, Yucatán',q:'Embutido tradicional del Pueblo Mágico de Valladolid, en el oriente de Yucatán, famoso por su sabor ahumado.'},
+lomitos:{t:'Lomitos de Valladolid',o:'Valladolid, Yucatán',q:'Guiso tradicional de Valladolid, una de las ciudades coloniales más antiguas de la península, y un clásico de las mesas yucatecas.'},
+tamales:{t:'Tamales yucatecos',o:'Península de Yucatán',q:'Los tamales de la península tienen identidad propia: a diferencia de los del centro del país, se envuelven en hoja de plátano.'},
+tuti:{t:'Tuti',o:'Yucatán',img:'panes',q:'Pan dulce típico de las panaderías yucatecas y de los favoritos de la región. Su nombre viene de la palabra maya tuut, "relleno", y es tan querido que existe el dicho "te crees más que un tuti" para hablar de alguien presumido.'},
+hojaldra:{t:'Hojaldra',o:'Yucatán',img:'panes',q:'Uno de los panes más típicos de Yucatán. Se acostumbra en el desayuno o la merienda, acompañada de una taza de café con leche.'},
+kabax:{t:'Frijoles kabax',o:'Península de Yucatán',q:'Receta casera de la tradición yucateca; su nombre, kabax, viene de la lengua maya.'},
+sopalima:{t:'Sopa de lima',o:'Península de Yucatán',img:'sopa-lima',q:'Una de las sopas más emblemáticas de Yucatán. Su nombre viene de la lima yucateca, un cítrico de aroma muy particular, distinto del limón.'},
+dzic:{t:'Dzic',o:'Península de Yucatán',q:'Es el salpicón al estilo yucateco: un platillo fresco que se sirve frío, muy común en la península.'},
+castacan:{t:'Castacán',o:'Mérida, Yucatán',q:'Especialidad poco conocida fuera de Mérida, donde es un imprescindible de los tacos y tortas de la mañana.'},
+codzitos:{t:'Codzitos',o:'Península de Yucatán',q:'Botana clásica de Yucatán que se come a cualquier hora. Su nombre mezcla la palabra maya codz, "enrollado", con el diminutivo español: algo así como "enrolladitos".'},
+pocchuc:{t:'Poc-chuc',o:'Península de Yucatán',q:'Uno de los platillos más populares de la cocina yucateca. Su nombre viene del maya y significa "asado al carbón".'},
+tikinxic:{t:'Tikin-xic',o:'Costa de la península de Yucatán',q:'Preparación de pescado de origen maya, tradicional de las costas de la península y muy famosa en Isla Mujeres.'},
+escabeche:{t:'Escabeche',o:'Valladolid, Yucatán',q:'El escabeche llegó a la península con los españoles y ahí tomó sabor propio. El pollo en escabeche es un clásico de Valladolid, en el oriente de Yucatán.'},
+pancazon:{t:'Pan de cazón',o:'Campeche',q:'Platillo emblemático de Campeche y uno de los más queridos de la península. El cazón es un pequeño tiburón de las costas del Golfo de México.'},
+queso:{t:'Queso relleno',o:'Península de Yucatán',img:'queso-relleno',q:'Platillo de fiesta que muestra el mestizaje de la cocina yucateca: el queso de bola holandés llegó a la península por el comercio marítimo y los yucatecos lo hicieron suyo.'},
+frijolpuerco:{t:'Frijol con puerco',o:'Península de Yucatán',q:'En Yucatán es tradición comerlo los lunes: en muchas casas y cocinas económicas de la península, el lunes es día de frijol con puerco.'},
+pipian:{t:'Pipián rojo yucateco',o:'Península de Yucatán, de origen prehispánico',img:'costillas-pipian',q:'Las salsas de semillas están entre las más antiguas de México. En Yucatán el pipián tiene su propia versión: el pipián rojo yucateco.'},
+chaya:{t:'Agua de limón con chaya',o:'Península de Yucatán',img:'aguas-frescas',q:'La chaya es una planta de la península que los mayas cultivan desde hace siglos; por eso le dicen "la espinaca maya". Su agua es de las más refrescantes de la región.'},
+champola:{t:'Champola',o:'Mérida, Yucatán',q:'Bebida tradicional de las sorbeterías de Mérida. Se cuenta que cuando alguien pedía una champola en sorbeterías como El Colón, el mesero solo preguntaba: "¿con qué sorbete?".'},
+chocolate:{t:'Chocolate yucateco',o:'Herencia maya',q:'El cacao fue sagrado para los mayas, que lo bebían desde hace siglos. El chocolate de la península conserva esa tradición.'},
+xtabentun:{t:'Xtabentún',o:'Península de Yucatán',img:'xtabentun',q:'Licor yucateco de herencia maya. Toma su nombre de la flor xtabentún y alrededor de él existe una leyenda que se cuenta por toda la península.'},
+chinchon:{t:'Chinchón',o:'Chinchón, España',q:'Anís originario del pueblo de Chinchón, cerca de Madrid. Pedirlo "campechano" significa mezclar el dulce con el seco.'},
+chongos:{t:'Chongos zamoranos',o:'Zamora, Michoacán',q:'Postre tradicional originario de Zamora, Michoacán, de donde toma su nombre.'},
+caballeros:{t:'Caballeros pobres',o:'Yucatán y Campeche',q:'Postre tradicional de la península con raíces españolas, pariente de las torrijas, muy acostumbrado en Cuaresma.'}};
+const IMAP={'Los tradicionales huevos motuleños':'motul','Huevos con longaniza de Valladolid':'longaniza','Orden de longaniza de Valladolid':'longaniza','Papadzules (3)':'papadzules','Panuchos de cochinita (3)':'panucho','Tamales yucatecos (3)':'tamales','Tamales yucatecos':'tamales','Tuti yucateco de queso':'tuti','Hojaldras de jamón y queso cheddar':'hojaldra','Tacos de cochinita (3)':'cochinita','Tacos de chamorro pibil (3)':'pibil','Tacos de lechón (3)':'lechon','Tacos de pollo en relleno negro (3)':'relleno','Manitas al pibil':'pibil','Tostada de dzic de ternera (1)':'dzic','Orden de dzic de ternera':'dzic','Orden de castacán':'castacan','Orden de codzitos (4)':'codzitos','La tradicional sopa de lima':'sopalima','Frijoles kabax':'kabax','Ración de lechón pibil':'lechon','Ración de cochinita pibil':'cochinita','Lomitos de Valladolid':'lomitos','Costillas al pibil':'pibil','Costillas en relleno negro':'relleno','1/4 de pollo en relleno negro':'relleno','1/4 de pollo al pibil':'pibil','Poc-chuc':'pocchuc','Tikin-xic':'tikinxic','Escabeche colorado':'escabeche','Chamorro al pibil':'pibil','Pan de cazón':'pancazon','Queso relleno':'queso','Frijol con puerco':'frijolpuerco','Costillas en pipián rojo yucateco':'pipian','Champolas':'champola','Agua ½':'chaya','Chocolate yucateco':'chocolate','Chongos zamoranos':'chongos','Caballeros pobres':'caballeros','Xtabentún':'xtabentun','Chinchón dulce':'chinchon','Chinchón campechano':'chinchon'};
+const GMAP={'Panuchos':'panucho','Salbut’s':'salbut','Cochinita pibil':'cochinita','Lechón al horno':'lechon'};
+SECS.forEach(s=>s.g.forEach(g=>{g.info=GMAP[g.t];g.items=g.it.map(([n,p,d,img])=>({n,p,d:d||'',img,info:IMAP[n],txt:norm(n+' '+(d||'')+' '+g.t+' '+s.n)}))}));
+let q='',io=null,REG=[],lastFocus=null;
+const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const infoBtn=(k,name,desc)=>{REG.push({k,name,desc});return `<button class="inf" data-r="${REG.length-1}" aria-label="Información sobre ${esc(INFO[k].t)}">${ICO}<span>¿Qué es?</span></button>`};
+$('#chips').innerHTML=SECS.map(s=>`<button class="chip" data-go="${s.id}" aria-current="false">${s.n}</button>`).join('');
+function row(it,solo){
+  const v=Array.isArray(it.p),cls='it'+(it.img?' ph':'')+(v?' v':'');
+  const tx=`<div class="tx">${solo?'':`<h4>${esc(it.n)}</h4>`}${it.d?`<p class="d">${esc(it.d)}</p>`:''}${it.info&&!solo?infoBtn(it.info,it.n,it.d):''}</div>`;
+  const right=v?`<ul class="vars">${it.p.map(x=>`<li><span>${esc(x[0])}</span><span class="pz">${money(x[1])}</span></li>`).join('')}</ul>`:`<span class="pz">${money(it.p)}</span>`;
+  return `<article class="${cls}">${it.img?pic(it.img,it.n,true):''}${tx}${right}</article>`;
+}
+function setActive(id){
+  const box=$('#chips');
+  box.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-current',on?'true':'false');if(on)box.scrollTo({left:b.offsetLeft-box.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})});
+}
+function renderMenu(){
+  const nq=norm(q.trim());let any=false;REG=[];
+  const html=SECS.map((s,si)=>{
+    const gs=s.g.map(g=>{const its=g.items.filter(it=>!nq||it.txt.includes(nq));if(!its.length)return '';
+      return `<div class="grp"><div class="gh"><div><h3><svg aria-hidden="true"><use href="#g"/></svg>${esc(g.t)}</h3>${g.note?`<p class="note">${esc(g.note)}</p>`:''}${g.info?infoBtn(g.info,g.t,g.note||''):''}</div>${g.img?pic(g.img,g.alt||g.t,true):''}</div><div class="items">${its.map(it=>row(it,g.items.length===1&&it.n===g.t)).join('')}</div></div>`}).join('');
+    if(!gs)return '';any=true;
+    return `<section class="sec" id="sec-${s.id}" data-sec="${s.id}"><div class="sb"><div class="sbw"><h2 class="lbl"><svg aria-hidden="true"><use href="#g"/></svg>${esc(s.n)}</h2><figure>${pic(s.img,s.cap,si>0)}<figcaption>${esc(s.cap)}</figcaption></figure></div></div><div class="gw">${gs}</div></section>`;
+  }).join('');
+  $('#menu').innerHTML=any?html:`<p class="empty">No encontramos “${esc(q.trim())}”. Prueba con otra palabra, como pibil, huevos o tequila.</p>`;
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.dataset.sec)}),{rootMargin:'-80px 0px -65% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+}
+function openInfo(r){
+  const e=REG[r];if(!e)return;const I=INFO[e.k];
+  lastFocus=document.activeElement;
+  const box=$('#in-img');box.hidden=!I.img;box.innerHTML=I.img?pic(I.img,I.t,false):'';
+  $('#in-t').textContent=I.t;$('#in-o').textContent=I.o;$('#in-q').textContent=I.q;
+  $('#in-m').hidden=!e.desc;$('#in-mn').textContent=e.name;$('#in-md').textContent=e.desc;
+  $('#ov').classList.add('on');document.body.style.overflow='hidden';$('.sheet').scrollTop=0;$('#close').focus();
+}
+function closeInfo(){$('#ov').classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-r]');if(b){openInfo(+b.dataset.r);return}
+  const t=e.target.closest('[data-go]');if(!t)return;
+  const s=document.getElementById('sec-'+t.dataset.go);
+  if(s){s.scrollIntoView({behavior:reduce?'auto':'smooth'});setActive(t.dataset.go)}
+});
+$('#close').addEventListener('click',closeInfo);
+$('#ov').addEventListener('click',e=>{if(e.target===e.currentTarget)closeInfo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeInfo()});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderMenu()});
+renderMenu();
+}
+</script>
+</body>
+</html>
